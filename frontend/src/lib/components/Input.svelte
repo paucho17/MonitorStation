@@ -1,6 +1,10 @@
 <!--
 	Input: campo de formulario con etiqueta y mensaje de error.
 	Props: label, name, type, placeholder, error, value (bindable).
+
+	value no declara un valor por defecto a proposito: Svelte 5 lanza
+	props_invalid_value cuando el padre enlaza (bind:value) una propiedad
+	aun indefinida y el hijo define un valor de respaldo.
 -->
 <script>
 	let {
@@ -9,7 +13,7 @@
 		type = 'text',
 		placeholder = '',
 		error = '',
-		value = $bindable('')
+		value = $bindable()
 	} = $props();
 
 	const id = $props.id();
