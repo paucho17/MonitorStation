@@ -8,13 +8,13 @@ generan las alertas correspondientes.
 Formato esperado (compatible con el firmware existente):
 
     {
-      "gateway": "0xDD",
-      "nodeID": "0xAA",
-      "type": "WATER",
-      "rssi": -95, "snr": 7.5,
-      "latitude": 4.1234, "longitude": -76.1234, "satellites": 8,   (opcional)
-      "scope": "VIVERO",                                            (opcional)
-      "data": {"ph": 7.2, "turbidity": 20.5}
+        "gateway": "0xDD",
+        "nodeID": "0xAA",
+        "type": "WATER",
+        "rssi": -95, "snr": 7.5,
+        "latitude": 4.1234, "longitude": -76.1234, "satellites": 8,   (opcional)
+        "scope": "VIVERO",                                            (opcional)
+        "data": {"ph": 7.2, "turbidity": 20.5}
     }
 
 Los nombres de las variables dentro de "data" se resuelven con la tabla
@@ -98,9 +98,9 @@ def ingesta(
             # Alta automatica del nodo en el primer mensaje recibido
             nodo = db.execute(
                 """INSERT INTO nodo (codigo, nombre, tipo_nodo_id, zona_id, gateway_id, ambito_id)
-                   VALUES (%s, %s, %s, %s, %s, %s) RETURNING id, estado""",
+                    VALUES (%s, %s, %s, %s, %s, %s) RETURNING id, estado""",
                 (codigo_nodo, f"Nodo {codigo_nodo}", tipo_nodo["id"], gateway["zona_id"],
-                 gateway["id"], ambito["id"]),
+                    gateway["id"], ambito["id"]),
             ).fetchone()
             log.info("Nodo nuevo registrado automaticamente: %s (%s)", codigo_nodo, tipo)
         elif not nodo["estado"]:
@@ -118,8 +118,8 @@ def ingesta(
             f["alias"]: f["codigo"]
             for f in db.execute(
                 """SELECT a.alias, v.codigo FROM variable_alias a
-                   JOIN variable v ON v.id = a.variable_id
-                   WHERE a.estado = TRUE AND v.estado = TRUE"""
+                    JOIN variable v ON v.id = a.variable_id
+                    WHERE a.estado = TRUE AND v.estado = TRUE"""
             ).fetchall()
         }
 
@@ -143,10 +143,10 @@ def ingesta(
 
         lectura = db.execute(
             """INSERT INTO lectura (nodo_id, gateway_id, rssi, snr, latitud, longitud, satelites)
-               VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+                VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
             (nodo["id"], gateway["id"],
-             int(trama.rssi) if trama.rssi is not None else None, trama.snr,
-             latitud, longitud, int(satelites) if satelites is not None else None),
+                int(trama.rssi) if trama.rssi is not None else None, trama.snr,
+                latitud, longitud, int(satelites) if satelites is not None else None),
         ).fetchone()
 
         alertas: list[dict] = []
@@ -160,8 +160,8 @@ def ingesta(
             # Se evalua CRITICO primero: solo se genera la alerta mas grave
             umbrales = db.execute(
                 """SELECT id, nivel, minimo, maximo, mensaje FROM umbral
-                   WHERE variable_id = %s AND estado = TRUE
-                   ORDER BY CASE nivel WHEN 'CRITICO' THEN 0 ELSE 1 END""",
+                    WHERE variable_id = %s AND estado = TRUE
+                    ORDER BY CASE nivel WHEN 'CRITICO' THEN 0 ELSE 1 END""",
                 (variables[codigo]["id"],),
             ).fetchall()
             for u in umbrales:

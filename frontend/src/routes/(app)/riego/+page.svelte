@@ -26,6 +26,12 @@
 	async function cargar() {
 		try {
 			estado = await api_riego.estado();
+			// Input declara un valor por defecto; Svelte 5 no admite enlazar (bind:)
+			// una propiedad con valor por defecto a un valor undefined. Se inicializa
+			// la duracion de cada actuador antes de dibujar los campos.
+			for (const z of estado.zonas) {
+				for (const a of z.actuadores) duraciones[a.id] ??= '';
+			}
 			error = '';
 		} catch (e) {
 			error = e.message;
