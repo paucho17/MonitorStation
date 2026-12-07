@@ -38,13 +38,13 @@ def cliente():
         c.execute(f"CREATE DATABASE {BASE}")
     with _conectar(BASE) as c:
         for nombre in ("01_esquema.sql", "02_semillas.sql", "03_datos_demo.sql", "04_ambitos_y_riego.sql",
-                       "05_notificaciones_y_roles.sql"):
+                       "05_notificaciones_y_roles.sql", "06_puntos_referencia.sql", "07_reportes_bi.sql"):
             c.execute((RAIZ / "db" / "principal" / nombre).read_text(encoding="utf-8"))
     os.environ.update({
         "DB_HOST": HOST, "DB_PORT": PUERTO, "DB_NAME": BASE, "DB_USER": USUARIO,
         "DB_PASSWORD": CLAVE or "sin-clave", "DB_SSLMODE": "disable",
         "JWT_SECRET": "x" * 40, "ADMIN_PASSWORD": CLAVE_ADMIN,
-        "GATEWAY_CODE": "0XDD", "GATEWAY_API_KEY": CLAVE_GATEWAY,
+        "GATEWAY_CODE": "0XDD", "GATEWAY_API_KEY": CLAVE_GATEWAY, "BI_API_KEY": "clave-bi-de-prueba",
     })
     from fastapi.testclient import TestClient
     from app.main import app

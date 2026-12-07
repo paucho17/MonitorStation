@@ -19,7 +19,7 @@ from app.crud import Recurso
 from app.recursos import RECURSOS
 from app.recursos_riego import RECURSOS_RIEGO
 from app.recursos_notificaciones import RECURSOS_NOTIFICACIONES
-from app.routers import auth, datos, gateways, ingesta, notificaciones, riego
+from app.routers import auth, bi, datos, gateways, ingesta, notificaciones, reportes, riego
 
 
 @dataclass
@@ -36,4 +36,6 @@ MODULOS: list[ModuloApi] = [
               recursos=RECURSOS),
     ModuloApi("riego", routers=[riego.router], recursos=RECURSOS_RIEGO),
     ModuloApi("notificaciones", routers=[notificaciones.router], recursos=RECURSOS_NOTIFICACIONES),
+    ModuloApi("reportes", routers=[reportes.router]),
+    ModuloApi("bi", routers=[bi.router]),
 ]

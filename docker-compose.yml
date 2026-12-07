@@ -81,6 +81,7 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-alertas@iotmangrove.info}
       SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      BI_API_KEY: ${BI_API_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy

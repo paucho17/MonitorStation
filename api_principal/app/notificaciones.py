@@ -65,11 +65,21 @@ class CanalCorreo:
         msg["To"] = destino
         msg["Subject"] = asunto
         msg.set_content(cuerpo)
+        self._transmitir(msg)
+
+    def enviar_mensaje(self, destino: str, msg: EmailMessage) -> None:
+        """Envia un mensaje ya armado (por ejemplo, con adjuntos)."""
+        if "From" not in msg:
+            msg["From"] = self.remitente
+        msg["To"] = destino
+        self._transmitir(msg)
+
+    def _transmitir(self, msg: EmailMessage) -> None:
         contexto = ssl.create_default_context()
         if self.seguridad == "ssl":
-            servidor = smtplib.SMTP_SSL(self.host, self.puerto, timeout=15, context=contexto)
+            servidor = smtplib.SMTP_SSL(self.host, self.puerto, timeout=30, context=contexto)
         else:
-            servidor = smtplib.SMTP(self.host, self.puerto, timeout=15)
+            servidor = smtplib.SMTP(self.host, self.puerto, timeout=30)
         with servidor:
             if self.seguridad == "starttls":
                 servidor.starttls(context=contexto)
