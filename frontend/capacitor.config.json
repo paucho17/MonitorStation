@@ -1,0 +1,8 @@
+{
+	"appId": "info.iotmangrove.app",
+	"appName": "IoT-Mangrove",
+	"webDir": "build",
+	"server": {
+		"androidScheme": "https"
+	}
+}

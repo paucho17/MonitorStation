@@ -7,6 +7,8 @@
  * solo comodidad, nunca la seguridad.
  */
 
+import { BASE_URL } from '#lib/config.js';
+
 const CLAVE = 'iotmangrove.token';
 
 function leer() {
@@ -44,7 +46,7 @@ class Sesion {
 
 	/** @param {string} username @param {string} password */
 	async iniciar(username, password) {
-		const r = await fetch('/api/auth/login', {
+		const r = await fetch(`${BASE_URL}/api/auth/login`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ username, password })
@@ -64,7 +66,7 @@ class Sesion {
 		if (!this.token) return;
 		this.cargando = true;
 		try {
-			const r = await fetch('/api/auth/me', { headers: { Authorization: `Bearer ${this.token}` } });
+			const r = await fetch(`${BASE_URL}/api/auth/me`, { headers: { Authorization: `Bearer ${this.token}` } });
 			if (!r.ok) throw new Error('sesion invalida');
 			const p = await r.json();
 			this.usuario = { id: p.id, username: p.username, email: p.email, rol: p.rol };
@@ -80,7 +82,7 @@ class Sesion {
 	async cerrar() {
 		if (this.token) {
 			try {
-				await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: `Bearer ${this.token}` } });
+				await fetch(`${BASE_URL}/api/auth/logout`, { method: 'POST', headers: { Authorization: `Bearer ${this.token}` } });
 			} catch {
 				/* sin conexion: igual se cierra localmente */
 			}

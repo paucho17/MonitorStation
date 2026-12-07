@@ -5,6 +5,7 @@
  * errores de la API en excepciones con un mensaje legible. Si el servidor
  * responde 401 (token vencido o revocado) cierra la sesion local.
  */
+import { BASE_URL } from '#lib/config.js';
 import { sesion } from '#lib/estado/sesion.svelte.js';
 
 export class ErrorApi extends Error {
@@ -30,7 +31,7 @@ function mensajeDe(cuerpo, estado) {
  */
 export async function solicitar(ruta, opciones = {}) {
 	const { metodo = 'GET', cuerpo, params } = opciones;
-	let url = ruta;
+	let url = BASE_URL + ruta;
 	if (params) {
 		const q = new URLSearchParams();
 		for (const [k, v] of Object.entries(params)) {

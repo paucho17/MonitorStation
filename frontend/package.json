@@ -7,9 +7,12 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''"
+		"prepare": "svelte-kit sync || echo ''",
+		"movil:sync": "vite build && cap sync android",
+		"movil:abrir": "cap open android"
 	},
 	"devDependencies": {
+		"@capacitor/cli": "^8.6.3",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
@@ -17,6 +20,8 @@
 		"vite": "^8.3.0"
 	},
 	"dependencies": {
+		"@capacitor/android": "^8.6.3",
+		"@capacitor/core": "^8.6.3",
 		"datatables.net-dt": "^3.1.5",
 		"leaflet": "^1.9.4"
 	},
