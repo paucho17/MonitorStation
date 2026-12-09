@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">IoT-Mangrove</string>
+    <string name="title_activity_main">IoT-Mangrove</string>
+    <string name="package_name">info.iotmangrove.app</string>
+    <string name="custom_url_scheme">info.iotmangrove.app</string>
+</resources>
