@@ -65,3 +65,13 @@ def test_envio_sin_smtp_responde_503(cliente, admin, monkeypatch):
 def test_envio_valida_destino(cliente, admin):
     r = cliente.post("/api/reportes/enviar", headers=admin, json={"destino": "no-es-correo"})
     assert r.status_code == 422
+
+
+def test_tablero_requiere_sesion_y_valida_https(cliente, admin, monkeypatch):
+    assert cliente.get("/api/tablero").status_code == 401
+    monkeypatch.delenv("POWERBI_EMBED_URL", raising=False)
+    assert cliente.get("/api/tablero", headers=admin).json() == {"url": None}
+    monkeypatch.setenv("POWERBI_EMBED_URL", "https://app.powerbi.com/view?r=prueba")
+    assert cliente.get("/api/tablero", headers=admin).json()["url"].startswith("https://")
+    monkeypatch.setenv("POWERBI_EMBED_URL", "http://inseguro.example")
+    assert cliente.get("/api/tablero", headers=admin).json() == {"url": None}

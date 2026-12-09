@@ -21,8 +21,10 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from fastapi.responses import JSONResponse, Response
 
 from app.db import get_db
+from app.security import requerir_permiso
 
 router = APIRouter(prefix="/api/bi", tags=["power-bi"])
+router_tablero = APIRouter(prefix="/api/tablero", tags=["power-bi"])
 
 # Tope de filas por respuesta, para no saturar el servidor
 MAX_FILAS = 50000
@@ -197,3 +199,14 @@ def umbrales(
         """
     ).fetchall()
     return _respuesta(filas, formato)
+
+
+@router_tablero.get("", summary="URL del tablero de Power BI para insertar en el panel")
+def tablero(_=Depends(requerir_permiso("dashboard", "leer"))):
+    """Devuelve la URL de insercion publicada en Power BI (variable
+    POWERBI_EMBED_URL). Se lee en cada peticion, de modo que cambiarla no
+    exige reconstruir el frontend. Sin valor, el panel muestra instrucciones."""
+    url = os.getenv("POWERBI_EMBED_URL", "").strip()
+    if url and not url.startswith("https://"):
+        url = ""  # solo se admiten URL HTTPS
+    return {"url": url or None}

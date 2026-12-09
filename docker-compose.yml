@@ -82,6 +82,7 @@ services:
       SMTP_FROM: ${SMTP_FROM:-alertas@iotmangrove.info}
       SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
       BI_API_KEY: ${BI_API_KEY:-}
+      POWERBI_EMBED_URL: ${POWERBI_EMBED_URL:-}
     depends_on:
       postgres:
         condition: service_healthy

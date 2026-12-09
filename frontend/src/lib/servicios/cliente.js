@@ -69,6 +69,40 @@ export async function solicitar(ruta, opciones = {}) {
 }
 
 /**
+ * Descarga un archivo binario (PDF, Excel) de un endpoint autenticado.
+ * @param {string} ruta Ruta absoluta, p. ej. /api/reportes/resumen.pdf
+ * @param {Record<string, unknown>} [params] Filtros de consulta
+ * @returns {Promise<Blob>}
+ */
+export async function descargarBlob(ruta, params = {}) {
+	const q = new URLSearchParams();
+	for (const [k, v] of Object.entries(params)) {
+		if (v !== undefined && v !== null && v !== '') q.set(k, String(v));
+	}
+	const texto = q.toString();
+	/** @type {Record<string, string>} */
+	const cabeceras = {};
+	if (sesion.token) cabeceras.Authorization = `Bearer ${sesion.token}`;
+	let respuesta;
+	try {
+		respuesta = await fetch(BASE_URL + ruta + (texto ? `?${texto}` : ''), { headers: cabeceras });
+	} catch {
+		throw new ErrorApi('No hay conexion con el servidor', 0);
+	}
+	if (!respuesta.ok) {
+		let datos = null;
+		try {
+			datos = await respuesta.json();
+		} catch {
+			/* respuesta sin cuerpo */
+		}
+		if (respuesta.status === 401 && sesion.token) sesion.cerrarLocal();
+		throw new ErrorApi(mensajeDe(datos, respuesta.status), respuesta.status);
+	}
+	return respuesta.blob();
+}
+
+/**
  * Crea el servicio CRUD de un recurso de la API principal.
  * Todos los recursos comparten operaciones y eliminacion logica.
  * @param {string} ruta Nombre del recurso, p. ej. "usuarios"

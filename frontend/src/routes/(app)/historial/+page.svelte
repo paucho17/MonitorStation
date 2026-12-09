@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { api_historial } from '#lib/servicios/datos.js';
+	import { guardarArchivo } from '#lib/servicios/descarga.js';
 	import { TablaDatos, Input, Select, Button, Alert, Spinner } from '#lib';
 
 	let filtros = $state({ ambito: '', nodo: '', variable: '', desde: '', hasta: '' });
@@ -37,15 +38,15 @@
 		}
 	}
 
-	function descargar() {
+	async function descargar() {
 		const filas = datos.datos.map((f) => [f.fecha_recepcion, f.nodo, f.ambito, f.variable, f.valor, f.unidad, f.rssi, f.snr, f.latitud, f.longitud]);
 		const texto = ['fecha,nodo,ambito,variable,valor,unidad,rssi,snr,latitud,longitud', ...filas.map((r) => r.map((x) => `"${String(x ?? '').replaceAll('"', '""')}"`).join(','))].join('\n');
-		const url = URL.createObjectURL(new Blob([texto], { type: 'text/csv;charset=utf-8' }));
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = 'historial.csv';
-		a.click();
-		URL.revokeObjectURL(url);
+		try {
+			// BOM inicial para que Excel reconozca UTF-8
+			await guardarArchivo('\ufeff' + texto, 'historial.csv', 'text/csv;charset=utf-8');
+		} catch (e) {
+			error = `No se pudo guardar el archivo: ${e.message ?? e}`;
+		}
 	}
 
 	onMount(buscar);

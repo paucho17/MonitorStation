@@ -37,5 +37,5 @@ MODULOS: list[ModuloApi] = [
     ModuloApi("riego", routers=[riego.router], recursos=RECURSOS_RIEGO),
     ModuloApi("notificaciones", routers=[notificaciones.router], recursos=RECURSOS_NOTIFICACIONES),
     ModuloApi("reportes", routers=[reportes.router]),
-    ModuloApi("bi", routers=[bi.router]),
+    ModuloApi("bi", routers=[bi.router, bi.router_tablero]),
 ]

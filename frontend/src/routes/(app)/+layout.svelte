@@ -21,6 +21,8 @@
 		if (sesion.puede('historial')) principal.push({ href: '/historial', texto: 'Historial' });
 		if (sesion.puede('alertas')) principal.push({ href: '/alertas', texto: 'Alertas' });
 		if (sesion.puede('riego')) principal.push({ href: '/riego', texto: 'Riego' });
+		if (sesion.puede('dashboard')) principal.push({ href: '/tablero', texto: 'Tablero BI' });
+		if (sesion.puede('reportes')) principal.push({ href: '/reportes', texto: 'Reportes' });
 		principal.push({ href: '/perfil', texto: 'Mi perfil' });
 		const lista = [{ titulo: 'Principal', enlaces: principal }];
 		for (const g of GRUPOS) {
